@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Регистрация физ. лица</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+  <div class="page">
+    <h1>Регистрация</h1>
+
+    <form action="handler.php" method="post" autocomplete="on">
+      <fieldset>
+        <legend>Данные для входа</legend>
+
+        <label for="login">Логин</label>
+        <input
+          id="login"
+          name="login"
+          type="text"
+          required
+          minlength="4"
+          maxlength="32"
+          placeholder="Например: bobrvalera"
+          title="Логин 4–32 символа: латиница/цифры/подчёркивание"
+          pattern="[A-Za-z0-9_]{4,32}"
+        />
+
+        <label for="email">Электронная почта</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          placeholder="name@example.com"
+          title="Введите корректный email"
+        />
+
+        <label for="password">Пароль</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          minlength="8"
+          placeholder="Минимум 8 символов"
+          title="Пароль минимум 8 символов"
+        />
+        <small class="hint">Совет: буквы + цифры + символы.</small>
+      </fieldset>
+
+      <fieldset>
+        <legend>ФИО и паспортные данные</legend>
+
+        <label for="fio">ФИО</label>
+        <input
+          id="fio"
+          name="fio"
+          type="text"
+          required
+          placeholder="Кольмаер Валерий Ильич"
+          title="Введите Фамилию, Имя, Отчество (через пробел)"
+          pattern="^[А-Яа-яЁё\-]+\s+[А-Яа-яЁё\-]+\s+[А-Яа-яЁё\-]+$"
+        />
+        <small class="hint">Можно использовать дефис в фамилии/имени.</small>
+
+        <div class="row">
+          <div>
+            <label for="passport_series">Серия паспорта (4 цифры)</label>
+            <input
+              id="passport_series"
+              name="passport_series"
+              type="text"
+              inputmode="numeric"
+              required
+              placeholder="1234"
+              title="Серия: ровно 4 цифры"
+              pattern="^\d{4}$"
+              maxlength="4"
+            />
+          </div>
+
+          <div>
+            <label for="passport_number">Номер паспорта (6 цифр)</label>
+            <input
+              id="passport_number"
+              name="passport_number"
+              type="text"
+              inputmode="numeric"
+              required
+              placeholder="567890"
+              title="Номер: ровно 6 цифр"
+              pattern="^\d{6}$"
+              maxlength="6"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="passport_date">Дата выдачи</label>
+            <input
+              id="passport_date"
+              name="passport_date"
+              type="date"
+              required
+              title="Укажите дату выдачи"
+            />
+          </div>
+
+          <div>
+            <label for="passport_issuer">Кем выдан</label>
+            <input
+              id="passport_issuer"
+              name="passport_issuer"
+              type="text"
+              required
+              placeholder="ОВД района ..."
+              title="Укажите орган, выдавший документ"
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Дополнительные сведения</legend>
+
+        <label>Пол</label>
+        <div class="inline" title="Выберите один вариант">
+          <label class="inline-item"><input type="radio" name="gender" value="male" required> Мужской</label>
+          <label class="inline-item"><input type="radio" name="gender" value="female"> Женский</label>
+          <label class="inline-item"><input type="radio" name="gender" value="other"> Другое</label>
+        </div>
+
+        <label for="os">Операционная система</label>
+        <select id="os" name="os" required title="Выберите ОС">
+          <option value="" selected disabled>— выберите —</option>
+          <option>Windows</option>
+          <option>Linux</option>
+          <option>macOS</option>
+          <option>Android</option>
+          <option>iOS</option>
+        </select>
+
+        <label for="age">Возраст</label>
+        <input
+          id="age"
+          name="age"
+          type="number"
+          required
+          min="14"
+          max="120"
+          placeholder="Например: 18"
+          title="Возраст от 14 до 120"
+        />
+
+        <label for="fav_color">Любимый цвет</label>
+        <input
+          id="fav_color"
+          name="fav_color"
+          type="color"
+          value="#0000ff"
+          title="Выберите цвет"
+        />
+
+        <label>Хобби</label>
+        <div class="inline" title="Можно выбрать несколько">
+          <label class="inline-item"><input type="checkbox" name="hobby[]" value="спорт"> Спорт</label>
+          <label class="inline-item"><input type="checkbox" name="hobby[]" value="музыка"> Музыка</label>
+          <label class="inline-item"><input type="checkbox" name="hobby[]" value="игры"> Игры</label>
+          <label class="inline-item"><input type="checkbox" name="hobby[]" value="книги"> Книги</label>
+          <label class="inline-item"><input type="checkbox" name="hobby[]" value="другое" id="hobby_other_chk"> Другое</label>
+        </div>
+
+        <label for="hobby_other">Другое:</label>
+        <input
+          id="hobby_other"
+          name="hobby_other"
+          type="text"
+          placeholder="Если выбрали «Другое», напишите что именно"
+          title="Заполните, если отметили «Другое»"
+          disabled
+        />
+        <small class="hint">Поле “Другое” включается только если поставить галочку.</small>
+      </fieldset>
+
+      <fieldset>
+        <legend>О себе</legend>
+        <label for="about">О себе</label>
+        <textarea
+          id="about"
+          name="about"
+          rows="5"
+          placeholder="Коротко расскажите о себе..."
+          title="Введите текст о себе"
+        ></textarea>
+      </fieldset>
+
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
